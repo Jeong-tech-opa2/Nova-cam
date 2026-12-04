@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="NOVA CAM camera PWA">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <title>NOVA CAM</title>
+</head>
+<body>
+  <main id="app">
+    <header class="topbar">
+      <button id="flashBtn" class="topbtn" aria-label="Flash">ϟ</button>
+      <button id="menuBtn" class="topbtn" aria-label="Pengaturan">⌃</button>
+      <button id="settingsBtn" class="topbtn" aria-label="Resolusi">⚙</button>
+    </header>
+
+    <section id="viewWrap" class="view-wrap ratio-full">
+      <video id="video" autoplay muted playsinline></video>
+      <canvas id="cineCanvas"></canvas>
+      <div id="tapRetry" class="retry hidden">Kamera belum siap · ketuk untuk mencoba lagi</div>
+      <div id="status" class="status">Memulai kamera…</div>
+      <div id="recBadge" class="rec-badge hidden">● REC <span id="recTimer">00:00</span></div>
+      <div id="zoomReadout" class="zoom-readout">1.0x</div>
+    </section>
+
+    <section class="controls">
+      <div id="zoomPanel" class="zoom-panel">
+        <div class="zoom-pills">
+          <button data-zoom="1" class="zoom-pill active">1x</button>
+          <button data-zoom="2" class="zoom-pill">2x</button>
+          <button data-zoom="5" class="zoom-pill">5x</button>
+        </div>
+        <input id="zoomSlider" type="range" min="1" max="5" step="0.1" value="1" aria-label="Zoom">
+      </div>
+
+      <div id="cineTools" class="cine-tools hidden">
+        <label>Bokeh <select id="bokeh"><option value="8">Ringan 8</option><option value="16" selected>Kuat 16</option><option value="26">Max 26</option></select></label>
+        <label>Tepi <select id="feather"><option value="4">Halus 4px</option><option value="8">Super 8px</option></select></label>
+      </div>
+
+      <div class="mode-row" id="modeRow">
+        <button data-mode="CINEMATIC">CINEMATIC</button>
+        <button data-mode="VIDEO">VIDEO</button>
+        <button data-mode="PHOTO" class="selected">PHOTO</button>
+        <button data-mode="PORTRAIT">PORTRAIT</button>
+        <button data-mode="PANO">PANO</button>
+      </div>
+
+      <div class="shutter-row">
+        <button id="lastShot" class="side-button" aria-label="Foto terakhir"><span id="thumb">▧</span></button>
+        <button id="shutter" aria-label="Ambil foto"><span></span></button>
+        <button id="flipBtn" class="side-button" aria-label="Ganti kamera">↻</button>
+      </div>
+
+      <div class="bottom-row">
+        <button id="ratioBtn">FULL</button>
+        <span id="resolutionLabel">1080p · 30</span>
+        <button id="galleryBtn">SAVE</button>
+      </div>
+    </section>
+
+    <div id="settingsPanel" class="settings-panel hidden">
+      <div class="panel-head">Kualitas video <button id="closeSettings">✕</button></div>
+      <button data-res="720">720p · 30fps · Paling Mulus</button>
+      <button data-res="1080">1080p · 30fps · Seimbang</button>
+      <button data-res="1080-60">1080p · 60fps · Halus</button>
+      <button data-res="4k">4K · 30fps · Tajam*</button>
+      <small>*4K hanya jika kamera dan browser mendukung. Perangkat bisa memilih resolusi terdekat.</small>
+    </div>
+    <div id="videoReady" class="video-ready hidden">Video selesai! <button id="saveVideo">SAVE</button> <span id="videoSize"></span></div>
+    <div id="toast" class="toast hidden"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
